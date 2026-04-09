@@ -1,0 +1,261 @@
+/* Enhanced Tic-Tac-Toe Styles - Multiple Themes, Animations, Responsive */
+
+@import url('https://fonts.googleapis.com/css2?family=Permanent+Marker&amp;family=Poppins:wght@400;600;700&amp;display=swap');
+
+:root {
+  --bg-primary: #0f0f23;
+  --bg-secondary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --cell-bg: rgba(255, 255, 255, 0.1);
+  --cell-border: rgba(255, 255, 255, 0.3);
+  --text-primary: #ffffff;
+  --text-accent: #00ff88;
+  --shadow-glow: 0 0 20px rgba(0, 255, 136, 0.5);
+  --x-color: #ff6b6b;
+  --o-color: #4ecdc4;
+}
+
+[data-theme="light"] {
+  --bg-primary: #f0f4f8;
+  --bg-secondary: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+  --cell-bg: rgba(255, 255, 255, 0.8);
+  --cell-border: rgba(0, 0, 0, 0.1);
+  --text-primary: #2c3e50;
+  --text-accent: #e74c3c;
+  --shadow-glow: 0 0 20px rgba(231, 76, 60, 0.5);
+}
+
+[data-theme="neon"] {
+  --bg-primary: #000011;
+  --bg-secondary: linear-gradient(135deg, #ff00ff 0%, #00ffff 100%);
+  --cell-bg: rgba(255, 0, 255, 0.2);
+  --cell-border: #00ffff;
+  --text-primary: #00ffff;
+  --text-accent: #ff00ff;
+  --shadow-glow: 0 0 30px #00ffff;
+  --x-color: #ff0080;
+  --o-color: #00ff80;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--bg-secondary), var(--bg-primary);
+  background-blend-mode: overlay;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+section {
+  text-align: center;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 2rem;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--cell-border);
+}
+
+.game--title {
+  font-family: 'Permanent Marker', cursive;
+  font-size: clamp(2.5rem, 8vw, 6rem);
+  background: linear-gradient(45deg, var(--text-accent), #ffffff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 1rem;
+  text-shadow: var(--shadow-glow);
+  animation: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+  from { filter: drop-shadow(0 0 10px var(--text-accent)); }
+  to { filter: drop-shadow(0 0 20px var(--text-accent)); }
+}
+
+.game--container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  width: clamp(300px, 90vw, 450px);
+  gap: 8px;
+  margin: 2rem auto;
+  background: rgba(0, 0, 0, 0.3);
+  padding: 1rem;
+  border-radius: 16px;
+  backdrop-filter: blur(20px);
+  position: relative;
+}
+
+.cell {
+  aspect-ratio: 1;
+  background: var(--cell-bg);
+  border: 3px solid var(--cell-border);
+  border-radius: 12px;
+  cursor: pointer;
+  font-family: 'Permanent Marker', cursive;
+  font-size: clamp(2rem, 8vw, 4rem);
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  backdrop-filter: blur(10px);
+  position: relative;
+  overflow: hidden;
+}
+
+.cell::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+  transition: left 0.5s;
+}
+
+.cell:hover::before {
+  left: 100%;
+}
+
+.cell:hover {
+  transform: scale(1.05);
+  box-shadow: var(--shadow-glow);
+  border-color: var(--text-accent);
+}
+
+.cell.x {
+  color: var(--x-color);
+  animation: drawX 0.3s ease;
+}
+
+.cell.o {
+  color: var(--o-color);
+  animation: drawO 0.3s ease;
+}
+
+@keyframes drawX {
+  0% { transform: scale(0) rotate(-180deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+
+@keyframes drawO {
+  0% { transform: scale(0) rotate(360deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+
+.win-animation {
+  animation: winPulse 0.6s ease-in-out;
+}
+
+@keyframes winPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); background: var(--text-accent); }
+}
+
+.game--status {
+  font-size: clamp(1.2rem, 4vw, 2rem);
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 1rem 0;
+  min-height: 2.5rem;
+}
+
+.game--controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+  margin: 1rem 0;
+}
+
+.game--restart,
+.ai-toggle,
+.difficulty-select,
+.theme-toggle {
+  background: linear-gradient(45deg, var(--text-accent), #ffffff);
+  color: var(--bg-primary);
+  border: none;
+  padding: 0.8rem 1.5rem;
+  border-radius: 25px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.game--restart:hover,
+.ai-toggle:hover,
+.theme-toggle:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-glow);
+}
+
+select.difficulty-select {
+  background: var(--cell-bg);
+  color: var(--text-primary);
+  border: 2px solid var(--cell-border);
+  padding: 0.8rem;
+  border-radius: 12px;
+}
+
+.score-display {
+  display: flex;
+  justify-content: space-around;
+  margin: 1rem 0;
+  font-size: 1.1rem;
+  color: var(--text-primary);
+}
+
+.score-board {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 1rem;
+  border-radius: 12px;
+  min-width: 80px;
+}
+
+.confetti-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 1000;
+}
+
+.history-list {
+  max-height: 150px;
+  overflow-y: auto;
+  background: var(--cell-bg);
+  border-radius: 12px;
+  margin-top: 1rem;
+  text-align: left;
+  max-width: 300px;
+  margin: 1rem auto;
+}
+
+.history-item {
+  padding: 0.5rem;
+  border-bottom: 1px solid var(--cell-border);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 600px) {
+  section { padding: 1rem; margin: 1rem; }
+  .game--controls { flex-direction: column; align-items: center; }
+}
+
+/* Additional animation classes */
+@keyframes confetti {
+  0% { transform: translateY(100vh) rotate(0); opacity: 1; }
+  100% { transform: translateY(-100px) rotate(720deg); opacity: 0; }
+}
+

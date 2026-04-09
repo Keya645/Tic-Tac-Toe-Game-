@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Tic-Tac-Toe - Enhanced</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Permanent+Marker&amp;family=Poppins:wght@400;600;700&amp;display=swap">
+</head>
+<body data-theme="dark">
+    <canvas id="confetti-canvas"></canvas>
+    
+    <section>
+        <h1 class="game--title">Tic-Tac-Toe</h1>
+        
+        <div class="score-display">
+            <div class="score-board">
+                <div>X Wins: <span id="score-x">0</span></div>
+            </div>
+            <div class="score-board">
+                <div>O Wins: <span id="score-o">0</span></div>
+            </div>
+            <div class="score-board">
+                <div>Ties: <span id="score-ties">0</span></div>
+            </div>
+        </div>
+
+        <div class="game--status" id="status">It's X's turn</div>
+
+        <div class="game--container" id="game-container">
+            <div data-cell-index="0" class="cell"></div>
+            <div data-cell-index="1" class="cell"></div>
+            <div data-cell-index="2" class="cell"></div>
+            <div data-cell-index="3" class="cell"></div>
+            <div data-cell-index="4" class="cell"></div>
+            <div data-cell-index="5" class="cell"></div>
+            <div data-cell-index="6" class="cell"></div>
+            <div data-cell-index="7" class="cell"></div>
+            <div data-cell-index="8" class="cell"></div>
+        </div>
+
+        <div class="game--controls">
+            <button class="game--restart" id="restart">New Game</button>
+            <button class="ai-toggle" id="ai-toggle">AI: Off</button>
+            <select class="difficulty-select" id="difficulty">
+                <option value="easy">Easy</option>
+                <option value="medium">Medium</option>
+                <option value="hard">Hard</option>
+            </select>
+            <button class="theme-toggle" id="theme-toggle">🌙 Light</button>
+            <button class="theme-toggle" id="undo">Undo</button>
+        </div>
+
+        <div class="history-list" id="history">
+            <div class="history-item">Game history will appear here...</div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
